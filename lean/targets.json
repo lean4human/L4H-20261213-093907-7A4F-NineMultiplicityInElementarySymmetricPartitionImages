@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "06bbfb2bef2d8b6b3feca19dc360b5d33c4fcc2e0b714c0fa482a3f28d38bbb3",
-      "source": {
-        "revision": "4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
-        "path": "README.md",
-        "sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca",
-          "Bruce E. Sagan"
-        ],
-        "locator": "Section Five, Conjecture Eighteen, fourth identity.",
-        "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality as the fourth identity in Conjecture Eighteen of the cited version."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $k\\ge 2$, set $F_k(t)=m_9(\\operatorname{ImP}_k[t,t+2])$ for integers $t\\ge 0$. Is the following identity true for every integer $n\\ge 0$ and every integer $k\\ge 2$?\n\n$$\n(\\Delta^{k-1} F_k)(n)\n  = m_3(\\mathcal{P}(n)) + m_9(\\mathcal{P}[n,n+2]).\n$$",
@@ -38,7 +23,46 @@
           "title": "初等对称分拆像集中部件九的重数与前向差分",
           "value": "这一等式的形式化明确了如何在包含端点的输入大小区间内统计像集中部件九的重数，以及如何在整数上反复取前向差分。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty partition is unique at weight zero. Both interval endpoints are included. Image sets are empty below the degree, and at starting weights zero through two all accessed inputs are too light to contribute a part nine.",
+        "correspondence": {
+          "conclusion": "The difference of order one less than the degree agrees with the sum of the ordinary partition multiplicity of three at the starting weight and of nine across the three-weight interval.",
+          "correspondence": "The length filter, occurrence counting, deduplication at one input weight, closed interval and signed subtraction match the definitions and both sides of the paper equality.",
+          "definitions": "The paper uses sets of partitions and their fixed weight image sets. Lean uses finsets of multisets, occurrence-counted products, weight-indexed interval sums and a recursive integer difference.",
+          "hypotheses": "The starting weight is nonnegative and degree is at least two. The degree is fixed throughout each application of iterated forward difference.",
+          "reviewer": "site-review-eavI9e1IvDKBAC97DYaIz9hqUvZIf5V57JgfRDNNp3U",
+          "scope": "The frozen proposition covers the complete fourth row. The other five rows have distinct summands or ranges, and the prime-or-one condition appears on the sixth row.",
+          "source_statement": "Section Five of the cited third arXiv version explicitly states this multiplicity of nine identity as the fourth row of Conjecture Eighteen."
+        },
+        "dependencies": "The correspondence uses the cited definitions of partitions, image sets, multiplicity, inclusive disjoint unions and forward difference. The conjecture introduces no injectivity premise.",
+        "domains": "Input weights and degrees use natural numbers with the degree guard. Parts are positive by construction. Counts and repeated forward differences take integer values.",
+        "evidence": {
+          "audit_sha256": "7c261de2c21be9aacbc267aa9b255b927e004953f226dc5f1dfc4bb727a408b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dacce43d8fece5c4f1b7a50d1f98d7e1bd840fdcd43feeeeb208229dda1d9056"
+        },
+        "nonvacuity": "The smallest allowed degree is two. At starting weight three there is an ordinary partition with a part three. At input weight equal to the degree plus four, two threes and the remaining ones give an image part nine.",
+        "preparer": "site-publication-4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
+        "reviewer": "site-review-eavI9e1IvDKBAC97DYaIz9hqUvZIf5V57JgfRDNNp3U",
+        "source_sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63",
+        "target_digest": "06bbfb2bef2d8b6b3feca19dc360b5d33c4fcc2e0b714c0fa482a3f28d38bbb3"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, fourth identity.",
+        "path": "README.md",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality as the fourth identity in Conjecture Eighteen of the cited version.",
+        "revision": "4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
+        "sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63"
+      },
+      "state": "ready",
+      "target_digest": "06bbfb2bef2d8b6b3feca19dc360b5d33c4fcc2e0b714c0fa482a3f28d38bbb3"
     }
   }
 }
