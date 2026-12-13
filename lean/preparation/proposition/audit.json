@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weight zero and degree two are included by the nonstrict bounds. The difference order is one when the degree is two.",
+      "clause": "domain",
+      "conclusion": "The target requires the full equality at each permitted pair of weight and degree.",
+      "definitions": "Lean natural numbers model both nonnegative integer parameters and the inequality guard restricts the degree.",
+      "dependencies": "The natural number guard makes the natural subtraction in the difference order agree with ordinary integer subtraction.",
+      "hypotheses": "The paper supplies the lower degree bound as the only explicit hypothesis on a pair of natural numbers.",
+      "nonvacuity": "Degree two and weight three satisfy the hypotheses and yield a nonzero term on the right.",
+      "quantifiers": "The common introduction to Conjecture Eighteen quantifies over every nonnegative input weight and every degree at least two.",
+      "scope_and_credit": "The shared introduction applies to this fourth identity and all six rows. The final prime condition qualifies the sixth row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero bound gives the singleton empty multiset at weight zero and the empty finset at positive weight. At weight zero every selected multiplicity is zero.",
+      "clause": "partitions",
+      "conclusion": "Starting the part bound at the weight enumerates all partitions, since no positive part of a partition exceeds its weight.",
+      "definitions": "A multiset of positive parts corresponds uniquely to its weakly decreasing listing. The finset records each partition once.",
+      "dependencies": "The quotient bound keeps the chosen contribution within the weight, and the recursion supplies every partition of the remaining weight using smaller parts.",
+      "hypotheses": "The recursive constructor chooses the maximal allowed part with multiplicity at most the quotient of the weight by that part.",
+      "nonvacuity": "An eligible partition exists when the weight is at least the degree, witnessed by a partition into ones.",
+      "quantifiers": "For each natural input weight, the partition collection contains every positive part partition of that weight once.",
+      "scope_and_credit": "The collection adopts the ordinary partitions of the four proposers. Their separately defined binary and regular subfamilies have other uses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length equal to degree there is exactly one selection. Repeated part values can yield several copies of the same product.",
+      "clause": "position-products",
+      "conclusion": "The resulting part multiset represents the same partition as the weakly decreasing rearrangement of the evaluated monomials.",
+      "definitions": "The multiset powerset of a given cardinality retains repeated choices of equal part occurrences. Mapping each choice to its product retains repeated products.",
+      "dependencies": "The multiset of selections and the multiset map preserve the occurrence counts used later by total multiplicity.",
+      "hypotheses": "An eligible partition has enough parts for the desired degree. Each chosen occurrence contributes a positive factor.",
+      "nonvacuity": "For degree two the partition with parts three, two, one and one yields six products, including two threes and two twos.",
+      "quantifiers": "For each eligible partition there is one product per increasing choice of positions of the given degree.",
+      "scope_and_credit": "The product construction matches the elementary symmetric image map defined in Section One of the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the weight is below the degree, positivity bounds the length by the weight and the image set is empty.",
+      "clause": "fixed-weight-image",
+      "conclusion": "Equal output partitions from different eligible inputs of one weight contribute only one element to the image set.",
+      "definitions": "The inner collection is the finset image of the product multiset map on partitions filtered by cardinality.",
+      "dependencies": "The equality used by the finset image is multiset equality, which agrees with equality of the sorted output partitions.",
+      "hypotheses": "The length filter uses the domain of the original image map, and each input partition has the same prescribed weight.",
+      "nonvacuity": "At weight equal to degree the partition consisting entirely of ones yields the singleton image partition with one part equal to one.",
+      "quantifiers": "At each input weight the image is taken over all partitions whose length reaches the chosen degree.",
+      "scope_and_credit": "The original full image definition in Section One governs this row. The paper uses separate notation for the binary image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each interval has exactly three weights. The first interval includes zero, one and two as input weights.",
+      "clause": "indexed-intervals",
+      "conclusion": "An image that belongs to two different weight summands contributes separately in each summand.",
+      "definitions": "The finset sum over the closed interval models the weight tags of the disjoint union and computes multiplicities before summing those weights.",
+      "dependencies": "The interval definition uses the fixed weight collection as a parameter, allowing the same construction on image and ordinary partition families.",
+      "hypotheses": "Every requested interval begins at a nonnegative weight and ends two weights later, so the source ordering of endpoints holds.",
+      "nonvacuity": "Both endpoints are evaluated, and the weight zero summand on the ordinary partition side contains the empty partition.",
+      "quantifiers": "Each interval in the statement is indexed by all input weights from its first endpoint through its last endpoint.",
+      "scope_and_credit": "The two disjoint unions are the authors’ Section Five definitions immediately preceding the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A missing part, an empty partition and an empty collection each contribute zero to the relevant count.",
+      "clause": "multiplicities",
+      "conclusion": "The inner count preserves repeated parts even though the outer finset counts each distinct partition once at a fixed weight.",
+      "definitions": "The multiset count gives the number of occurrences in a single partition. The finset sum aggregates these counts as integers.",
+      "dependencies": "Each natural occurrence count is embedded in the integers before aggregation and before the forward difference is applied.",
+      "hypotheses": "The part values used by the requested identity are three and nine, both in the positive domain of the original counting definition.",
+      "nonvacuity": "The ordinary partition with a single part equal to three contributes one at weight three.",
+      "quantifiers": "The counting definition sums one part occurrence count for each element of the specified finite collection.",
+      "scope_and_credit": "Section One defines multiplicity for a given part in a partition and extends it to finite sets. The fourth row fixes its three occurrences by position in the equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is the identity for the recursion. The smallest degree of the conjecture uses one forward step.",
+      "clause": "forward-difference",
+      "conclusion": "The target uses the degree less one as the order and then evaluates at the chosen initial weight.",
+      "definitions": "One forward step subtracts the current value from the value at the next weight. The definition is recursive on the order.",
+      "dependencies": "The codomain is the integers, so each subtraction implements a signed difference and the successor shifts only the weight.",
+      "hypotheses": "The sequence takes integer values and is defined at every natural starting weight, so every evaluation at a successor is in its domain.",
+      "nonvacuity": "The recurrence can be evaluated starting at zero and uses only nonnegative starting weights through the initial weight plus the order.",
+      "quantifiers": "For each fixed degree the iterated forward difference acts on the sequence indexed by the starting input weight.",
+      "scope_and_credit": "The paper gives the successor-minus-current convention in Section Two. The weight zero case follows from the domain explicitly stated for Conjecture Eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For each degree both sides are zero at weights zero, one and two. A product of nine from the selected occurrences needs input weight at least the degree plus four.",
+      "clause": "fourth-identity",
+      "conclusion": "The Lean equation places the difference, single weight summand and interval summand in the same positions as the paper.",
+      "definitions": "The left side differentiates the total count of nines in the image interval. The right side counts threes at the starting weight and nines in the ordinary partition interval.",
+      "dependencies": "The last weight consulted by the left side is the starting weight plus the degree plus one. At the three lowest weights this stays below the minimum input weight for a nine.",
+      "hypotheses": "The selected fourth row has the common weight and degree assumptions. It carries no primality, regularity or injectivity assumption.",
+      "nonvacuity": "The right side is positive at weight three due to the partition consisting of a single three, so the equality includes nonzero values.",
+      "quantifiers": "The displayed equality is asserted for every pair of natural weight and admissible degree from the common introduction.",
+      "scope_and_credit": "This is the explicit fourth equality of Conjecture Eighteen by Ballantine, Beck, Merca and Sagan, covering the complete row and its common domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dacce43d8fece5c4f1b7a50d1f98d7e1bd840fdcd43feeeeb208229dda1d9056",
+  "repository": "lean4human/L4H-20261213-093907-7A4F-NineMultiplicityInElementarySymmetricPartitionImages",
+  "reviewer_operation": "site-review-eavI9e1IvDKBAC97DYaIz9hqUvZIf5V57JgfRDNNp3U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the introduction and the complete fourth equality of Conjecture Eighteen against the frozen manuscript and Lean target. The clauses cover the natural input domain, the degree guard, every partition and image definition, the interval tags and endpoints, the part counts and the signed difference. Both right-hand summands and the left-hand side have the source scopes. The other rows have their own explicit source coordinates, with the prime-or-one condition confined to the last row.",
+  "source_digest": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$, set $F_k(t)=m_9(\\operatorname{ImP}_k[t,t+2])$ for integers $t\\ge 0$. Is the following identity true for every integer $n\\ge 0$ and every integer $k\\ge 2$?",
+      "id": "domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{P}(t)$ be the set of partitions of $t$. A partition is a weakly decreasing list of positive integers with sum $t$. The empty list is the unique partition of $0$. Let $\\mathcal{P}_k(t)$ be the subset with at least $k$ parts.",
+      "id": "partitions",
+      "lean_fragment": "def ElementarySymmetricPartitions.partitionsWithPartsAtMost :\n    ℕ → ℕ → Finset (Multiset ℕ)\n  | 0, weight => if weight = 0 then {0} else ∅\n  | bound + 1, weight =>\n      (Finset.range (weight / (bound + 1) + 1)).biUnion fun multiplicity =>\n        (ElementarySymmetricPartitions.partitionsWithPartsAtMost bound\n          (weight - multiplicity * (bound + 1))).image fun parts =>\n            parts + Multiset.replicate multiplicity (bound + 1)\n\ndef ElementarySymmetricPartitions.partitions (weight : ℕ) : Finset (Multiset ℕ) :=\n  ElementarySymmetricPartitions.partitionsWithPartsAtMost weight weight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda=(\\lambda_1,\\ldots,\\lambda_\\ell)\\in\\mathcal{P}_k(t)$, form $\\operatorname{pre}_k(\\lambda)$ by sorting all products $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ with $1\\le i_1<\\cdots<i_k\\le\\ell$ in weakly decreasing order. Each choice of positions contributes one part, including when several choices give the same product.",
+      "id": "position-products",
+      "lean_fragment": "/-- The products of selections of `degree` part occurrences, with multiplicity. -/\ndef ElementarySymmetricPartitions.products (degree : ℕ) (parts : Multiset ℕ) :\n    Multiset ℕ :=\n  (Multiset.powersetCard degree parts).map fun selection => selection.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{ImP}_k(t)=\\{\\operatorname{pre}_k(\\lambda):\\lambda\\in\\mathcal{P}_k(t)\\}$. Each distinct image occurs once in this set.",
+      "id": "fixed-weight-image",
+      "lean_fragment": "/-- The set of images of eligible partitions at one input weight. -/\ndef ElementarySymmetricPartitions.image (degree weight : ℕ) : Finset (Multiset ℕ) :=\n  ((ElementarySymmetricPartitions.partitions weight).filter\n    fun parts => degree ≤ parts.card).image\n      (ElementarySymmetricPartitions.products degree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le a<b$, let $\\mathcal{P}[a,b]=\\biguplus_{t=a}^{b}\\mathcal{P}(t)$ and $\\operatorname{ImP}_k[a,b]=\\biguplus_{t=a}^{b}\\operatorname{ImP}_k(t)$. These disjoint unions include both endpoints and retain the input weight of each summand.",
+      "id": "indexed-intervals",
+      "lean_fragment": "/-- The input weight indexes the disjoint union. -/\ndef ElementarySymmetricPartitions.intervalMultiplicity (part : ℕ)\n    (partitionsAtWeight : ℕ → Finset (Multiset ℕ)) (first last : ℕ) : ℤ :=\n  (Finset.Icc first last).sum fun weight =>\n    ElementarySymmetricPartitions.totalMultiplicity part (partitionsAtWeight weight)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $j$, let $m_j(\\lambda)$ count the occurrences of the part $j$ in $\\lambda$ and let $m_j(S)=\\sum_{\\lambda\\in S}m_j(\\lambda)$ for a finite collection $S$ with the indicated indexing.",
+      "id": "multiplicities",
+      "lean_fragment": "def ElementarySymmetricPartitions.totalMultiplicity\n    (part : ℕ) (partitions : Finset (Multiset ℕ)) : ℤ :=\n  partitions.sum fun parts => (parts.count part : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer-valued sequence $f$, define $(\\Delta f)(t)=f(t+1)-f(t)$ and let $\\Delta^r$ denote $r$ iterations of this operator.",
+      "id": "forward-difference",
+      "lean_fragment": "def ElementarySymmetricPartitions.forwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, sequence, n => sequence n\n  | order + 1, sequence, n =>\n      ElementarySymmetricPartitions.forwardDifference order sequence (n + 1) -\n        ElementarySymmetricPartitions.forwardDifference order sequence n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(\\Delta^{k-1} F_k)(n)\n  = m_3(\\mathcal{P}(n)) + m_9(\\mathcal{P}[n,n+2]).\n$$",
+      "id": "fourth-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    ElementarySymmetricPartitions.forwardDifference (k - 1)\n        (fun t => ElementarySymmetricPartitions.intervalMultiplicity 9\n          (ElementarySymmetricPartitions.image k) t (t + 2)) n =\n      ElementarySymmetricPartitions.totalMultiplicity 3\n        (ElementarySymmetricPartitions.partitions n) +\n      ElementarySymmetricPartitions.intervalMultiplicity 9",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the fourth identity in Conjecture Eighteen for every nonnegative starting weight and every degree at least two. It keeps the weight indexing in the interval counts and uses signed subtraction in the difference.",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca, and Bruce E. Sagan posed the fourth equality of Conjecture Eighteen in the third arXiv version of Elementary symmetric partitions.",
+      "motivation": "Section Five asks whether repeated forward differences remove the dependence on the degree when one counts occurrences of the part nine across three consecutive input weights.",
+      "statement": "For each integer $k\\ge 2$, set $F_k(t)=m_9(\\operatorname{ImP}_k[t,t+2])$ for integers $t\\ge 0$. Is the following identity true for every integer $n\\ge 0$ and every integer $k\\ge 2$?\n\n$$\n(\\Delta^{k-1} F_k)(n)\n  = m_3(\\mathcal{P}(n)) + m_9(\\mathcal{P}[n,n+2]).\n$$",
+      "title": "Forward differences of the multiplicity of nine in elementary symmetric partition images"
+    },
+    "zh": {
+      "contribution": "形式化完整陈述猜想十八的第四个等式，包含每个非负起始大小和每个至少为二的次数。区间计数按输入大小分别汇总，差分的减法在整数中计算。",
+      "credit": "Cristina Ballantine、George Beck、Mircea Merca 与 Bruce E. Sagan 在《初等对称分拆》的 arXiv 第三版中共同提出猜想十八的第四个等式。",
+      "motivation": "论文第五节考察连续三个输入分拆大小的像集中部件九的总出现次数，并询问按次数反复取前向差分后，结果是否与所选初等对称多项式的次数无关。",
+      "statement": "对每个整数 $k\\ge 2$，在整数 $t\\ge 0$ 上定义 $F_k(t)=m_9(\\operatorname{ImP}_k[t,t+2])$。对于任意整数 $n\\ge 0$ 和 $k\\ge 2$，下列等式是否成立？\n\n$$\n(\\Delta^{k-1} F_k)(n)\n  = m_3(\\mathcal{P}(n)) + m_9(\\mathcal{P}[n,n+2]).\n$$",
+      "title": "初等对称分拆像集中部件九的重数与前向差分"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093907-7A4F-NineMultiplicityInElementarySymmetricPartitionImages",
+  "review_scope": {
+    "boundary_cases": "The empty partition is unique at weight zero. Both interval endpoints are included. Image sets are empty below the degree, and at starting weights zero through two all accessed inputs are too light to contribute a part nine.",
+    "correspondence": {
+      "conclusion": "The difference of order one less than the degree agrees with the sum of the ordinary partition multiplicity of three at the starting weight and of nine across the three-weight interval.",
+      "correspondence": "The length filter, occurrence counting, deduplication at one input weight, closed interval and signed subtraction match the definitions and both sides of the paper equality.",
+      "definitions": "The paper uses sets of partitions and their fixed weight image sets. Lean uses finsets of multisets, occurrence-counted products, weight-indexed interval sums and a recursive integer difference.",
+      "hypotheses": "The starting weight is nonnegative and degree is at least two. The degree is fixed throughout each application of iterated forward difference.",
+      "reviewer": "site-review-eavI9e1IvDKBAC97DYaIz9hqUvZIf5V57JgfRDNNp3U",
+      "scope": "The frozen proposition covers the complete fourth row. The other five rows have distinct summands or ranges, and the prime-or-one condition appears on the sixth row.",
+      "source_statement": "Section Five of the cited third arXiv version explicitly states this multiplicity of nine identity as the fourth row of Conjecture Eighteen."
+    },
+    "dependencies": "The correspondence uses the cited definitions of partitions, image sets, multiplicity, inclusive disjoint unions and forward difference. The conjecture introduces no injectivity premise.",
+    "domains": "Input weights and degrees use natural numbers with the degree guard. Parts are positive by construction. Counts and repeated forward differences take integer values.",
+    "nonvacuity": "The smallest allowed degree is two. At starting weight three there is an ordinary partition with a part three. At input weight equal to the degree plus four, two threes and the remaining ones give an image part nine.",
+    "preparer": "site-publication-4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
+    "reviewer": "site-review-eavI9e1IvDKBAC97DYaIz9hqUvZIf5V57JgfRDNNp3U",
+    "source_sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63",
+    "target_digest": "06bbfb2bef2d8b6b3feca19dc360b5d33c4fcc2e0b714c0fa482a3f28d38bbb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Section Five, Conjecture Eighteen, fourth identity.",
+    "path": "README.md",
+    "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality as the fourth identity in Conjecture Eighteen of the cited version.",
+    "revision": "4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
+    "sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63"
+  },
+  "source_digest": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63",
+  "sources": {
+    "README.md": {
+      "sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Partitions of a weight whose parts are at most the given bound. -/\ndef ElementarySymmetricPartitions.partitionsWithPartsAtMost :\n    ℕ → ℕ → Finset (Multiset ℕ)\n  | 0, weight => if weight = 0 then {0} else ∅\n  | bound + 1, weight =>\n      (Finset.range (weight / (bound + 1) + 1)).biUnion fun multiplicity =>\n        (ElementarySymmetricPartitions.partitionsWithPartsAtMost bound\n          (weight - multiplicity * (bound + 1))).image fun parts =>\n            parts + Multiset.replicate multiplicity (bound + 1)\n\ndef ElementarySymmetricPartitions.partitions (weight : ℕ) : Finset (Multiset ℕ) :=\n  ElementarySymmetricPartitions.partitionsWithPartsAtMost weight weight\n\n/-- The products of selections of `degree` part occurrences, with multiplicity. -/\ndef ElementarySymmetricPartitions.products (degree : ℕ) (parts : Multiset ℕ) :\n    Multiset ℕ :=\n  (Multiset.powersetCard degree parts).map fun selection => selection.prod\n\n/-- The set of images of eligible partitions at one input weight. -/\ndef ElementarySymmetricPartitions.image (degree weight : ℕ) : Finset (Multiset ℕ) :=\n  ((ElementarySymmetricPartitions.partitions weight).filter\n    fun parts => degree ≤ parts.card).image\n      (ElementarySymmetricPartitions.products degree)\n\ndef ElementarySymmetricPartitions.totalMultiplicity\n    (part : ℕ) (partitions : Finset (Multiset ℕ)) : ℤ :=\n  partitions.sum fun parts => (parts.count part : ℤ)\n\n/-- The input weight indexes the disjoint union. -/\ndef ElementarySymmetricPartitions.intervalMultiplicity (part : ℕ)\n    (partitionsAtWeight : ℕ → Finset (Multiset ℕ)) (first last : ℕ) : ℤ :=\n  (Finset.Icc first last).sum fun weight =>\n    ElementarySymmetricPartitions.totalMultiplicity part (partitionsAtWeight weight)\n\ndef ElementarySymmetricPartitions.forwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, sequence, n => sequence n\n  | order + 1, sequence, n =>\n      ElementarySymmetricPartitions.forwardDifference order sequence (n + 1) -\n        ElementarySymmetricPartitions.forwardDifference order sequence n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    ElementarySymmetricPartitions.forwardDifference (k - 1)\n        (fun t => ElementarySymmetricPartitions.intervalMultiplicity 9\n          (ElementarySymmetricPartitions.image k) t (t + 2)) n =\n      ElementarySymmetricPartitions.totalMultiplicity 3\n        (ElementarySymmetricPartitions.partitions n) +\n      ElementarySymmetricPartitions.intervalMultiplicity 9\n        ElementarySymmetricPartitions.partitions n (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "06bbfb2bef2d8b6b3feca19dc360b5d33c4fcc2e0b714c0fa482a3f28d38bbb3"
+  },
+  "target_id": "proposition"
+}
