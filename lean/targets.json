@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093907-7A4F-NineMultiplicityInElementarySymmetricPartitionImages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "06bbfb2bef2d8b6b3feca19dc360b5d33c4fcc2e0b714c0fa482a3f28d38bbb3",
+      "source": {
+        "revision": "4f0f0a67ecf4cec53b83b3ae2d1568673041777d",
+        "path": "README.md",
+        "sha256": "00bc181d6c6dd43214a7649965ed2bdef3b493b831a779b13e18c3f2a3ba0f63",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, fourth identity.",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality as the fourth identity in Conjecture Eighteen of the cited version."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 2$, set $F_k(t)=m_9(\\operatorname{ImP}_k[t,t+2])$ for integers $t\\ge 0$. Is the following identity true for every integer $n\\ge 0$ and every integer $k\\ge 2$?\n\n$$\n(\\Delta^{k-1} F_k)(n)\n  = m_3(\\mathcal{P}(n)) + m_9(\\mathcal{P}[n,n+2]).\n$$",
+          "title": "Forward differences of the multiplicity of nine in elementary symmetric partition images",
+          "value": "Formalizing this identity specifies how to count the part nine in image sets across an inclusive range of input weights and states the repeated forward difference over the integers."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，在整数 $t\\ge 0$ 上定义 $F_k(t)=m_9(\\operatorname{ImP}_k[t,t+2])$。对于任意整数 $n\\ge 0$ 和 $k\\ge 2$，下列等式是否成立？\n\n$$\n(\\Delta^{k-1} F_k)(n)\n  = m_3(\\mathcal{P}(n)) + m_9(\\mathcal{P}[n,n+2]).\n$$",
+          "title": "初等对称分拆像集中部件九的重数与前向差分",
+          "value": "这一等式的形式化明确了如何在包含端点的输入大小区间内统计像集中部件九的重数，以及如何在整数上反复取前向差分。"
+        }
+      }
+    }
+  }
 }
